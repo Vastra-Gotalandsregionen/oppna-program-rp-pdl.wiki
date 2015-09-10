@@ -1,52 +1,54 @@
-#labels Featured
+
+
+
 
 # Loggning 
 
-Loggning är en viktig komponent i PDL-tjänsten för att kunna i efterhand granska de val som en användare gjort i applikationen.
+Loggning ?r en viktig komponent i PDL-tj?nsten f?r att kunna i efterhand granska de val som en anv?ndare gjort i applikationen.
 
-## Fält som ingår i loggtjänsten 
+## F?lt som ing?r i loggtj?nsten 
 
-Varje loggpost innehåller följande fält.
+Varje loggpost inneh?ller f?ljande f?lt.
 
-|| *Fältnamn* || *Beskrivning* || *Exempel* ||
-|| id || Unikt id för raden || 021b9675-5b12-4f36-81e5-ead005adfd9d ||
-|| employee_display_name || Visningsnamn för anställde || Karin Mattsson ||
+|| *F?ltnamn* || *Beskrivning* || *Exempel* ||
+|| id || Unikt id f?r raden || 021b9675-5b12-4f36-81e5-ead005adfd9d ||
+|| employee_display_name || Visningsnamn f?r anst?llde || Karin Mattsson ||
 || employee_id || employee_id || SE2321000131-P000000000977 ||
-|| patient_display_name || Visningsnamn för patient || Tian Testberg ||
+|| patient_display_name || Visningsnamn f?r patient || Tian Testberg ||
 || patient_id || Patient ID (ex personnummer) || 201010101010 ||
-|| assignment_display_name || Visningsnamn på medarbetaruppdrag || VoB SJF_NU Akutklinik ||
-|| assignment_id || HSA-ID på medarbetaruppdrag || SE2321000131-S000000012310 ||
-|| care_provider_display_name || Visningsnamn för vårdgivare || Västra Götalandsregionen ||
-|| care_provider_id || HSA-ID på vårdgivare || SE2321000131-E000000000001 ||
-|| care_unit_display_name || Visningsnamn för vårdenhet || Akutklinik ||
-|| care_unit_id || HSA-ID på vårdenhet || SE2321000131-E000000006834 ||
-|| creation_time || Tid när loggen skapades || 2014-03-03 15:11:11.133+01 ||
-|| log_text || Text som beskriver vad användaren såg i gränssnittet || ### UNDERSÖKNINGSRESULTAT ### <BR>[]() Västra Götalandsregionen - Verksamhet Medicin Geriatrik och Akutmottagning Östra ||
-|| system_id || Identifiering på vilket system som loggat || Regionportalen - Sök Patient PDL ||
-|| user_action || Vilket aktiva val som användaren utfört || ATTEST_RELATION ||
-|| search_session || Unikt id för att knyta ihop de aktiva val som gjorts under en sökning || "bba806a0-d16c-4d59-9668-cec16f89f7e9" ||
+|| assignment_display_name || Visningsnamn p? medarbetaruppdrag || VoB SJF_NU Akutklinik ||
+|| assignment_id || HSA-ID p? medarbetaruppdrag || SE2321000131-S000000012310 ||
+|| care_provider_display_name || Visningsnamn f?r v?rdgivare || V?stra G?talandsregionen ||
+|| care_provider_id || HSA-ID p? v?rdgivare || SE2321000131-E000000000001 ||
+|| care_unit_display_name || Visningsnamn f?r v?rdenhet || Akutklinik ||
+|| care_unit_id || HSA-ID p? v?rdenhet || SE2321000131-E000000006834 ||
+|| creation_time || Tid n?r loggen skapades || 2014-03-03 15:11:11.133+01 ||
+|| log_text || Text som beskriver vad anv?ndaren s?g i gr?nssnittet || ### UNDERS?KNINGSRESULTAT  <BR> [   ]  (   )  V?stra G?talandsregionen - Verksamhet Medicin Geriatrik och Akutmottagning ?stra ||
+|| system_id || Identifiering p? vilket system som loggat || Regionportalen - S?k Patient PDL ||
+|| user_action || Vilket aktiva val som anv?ndaren utf?rt || ATTEST_RELATION ||
+|| search_session || Unikt id f?r att knyta ihop de aktiva val som gjorts under en s?kning || "bba806a0-d16c-4d59-9668-cec16f89f7e9" ||
 
-Under en sökning skapas flera rader av logginformation i databasen. Det som är intressant är att se vilka aktiva val användaren gör. Detta skrivs in i fältet user_action ovan.
+Under en s?kning skapas flera rader av logginformation i databasen. Det som ?r intressant ?r att se vilka aktiva val anv?ndaren g?r. Detta skrivs in i f?ltet user_action ovan.
 
-|| *Fältvärde* || *Loggningstillfälle* ||
-|| SEARCH_PATIENT || När patienten trycker på sökknappen ||
-|| ATTEST_RELATION || När en patientrelation behöver attesteras ||
-|| ATTEST_CONSENT || När ett patientsamtycke till sammanhållen jounralföring attesteras ||
-|| EMERGENCY_CONSENT || När en nödsituation råder och samtycke till sammanhållen journalföring behövs ||
-|| REVEAL_BLOCKED || När användaren anser sig behöva få reda på vilken information som är skyddad ||
-|| PASS_BLOCKED || Passera blockerad information med medgivande från patient ||
-|| EMERGENCY_PASS_BLOCKED || Passera blockerad infomrmation vid nödsituation ||
-|| REVEAL_OTHER_UNITS || Visar informationsresurstype från andra vårdgivare ||
-|| REVEAL_OTHER_PROVIDER || Visar informationsresurstype från andra vårdenheter ||
-|| SUMMARY_CARE_SYSTEMS || Visa summeringen för vårdapplikation ||
-|| ENTER_CARE_SYSTEM || Vilken vårdapplikation som användaren öppnar ||
+|| *F?ltv?rde* || *Loggningstillf?lle* ||
+|| SEARCH_PATIENT || N?r patienten trycker p? s?kknappen ||
+|| ATTEST_RELATION || N?r en patientrelation beh?ver attesteras ||
+|| ATTEST_CONSENT || N?r ett patientsamtycke till sammanh?llen jounralf?ring attesteras ||
+|| EMERGENCY_CONSENT || N?r en n?dsituation r?der och samtycke till sammanh?llen journalf?ring beh?vs ||
+|| REVEAL_BLOCKED || N?r anv?ndaren anser sig beh?va f? reda p? vilken information som ?r skyddad ||
+|| PASS_BLOCKED || Passera blockerad information med medgivande fr?n patient ||
+|| EMERGENCY_PASS_BLOCKED || Passera blockerad infomrmation vid n?dsituation ||
+|| REVEAL_OTHER_UNITS || Visar informationsresurstype fr?n andra v?rdgivare ||
+|| REVEAL_OTHER_PROVIDER || Visar informationsresurstype fr?n andra v?rdenheter ||
+|| SUMMARY_CARE_SYSTEMS || Visa summeringen f?r v?rdapplikation ||
+|| ENTER_CARE_SYSTEM || Vilken v?rdapplikation som anv?ndaren ?ppnar ||
 
-## Loggtjänsten i Säkerhetstjänsterna 
-Det finns en loggningstjänst i säkerhetstjänsterna, men den var ej klar vi byggandet av PDL-tjänsten. Därför togs beslutet att bygga en lokal loggtjänst i PDL-tjänsterna. Men utgå ifrån Säkerhetstjänsternas loggtjänst för att senare kunna byta över.
+## Loggtj?nsten i S?kerhetstj?nsterna 
+Det finns en loggningstj?nst i s?kerhetstj?nsterna, men den var ej klar vi byggandet av PDL-tj?nsten. D?rf?r togs beslutet att bygga en lokal loggtj?nst i PDL-tj?nsterna. Men utg? ifr?n S?kerhetstj?nsternas loggtj?nst f?r att senare kunna byta ?ver.
 
-## Skillnad mellan Loggtjänst i Säkerhetstjänsten och i PDL-tjänstens logg 
+## Skillnad mellan Loggtj?nst i S?kerhetstj?nsten och i PDL-tj?nstens logg 
 
-|| *Fältnamn PDL-logg* || *Fältnamn loggtjänst i Säkerhetstjänsterna*  || 
+|| *F?ltnamn PDL-logg* || *F?ltnamn loggtj?nst i S?kerhetstj?nsterna*  || 
 || id || Log > LogId  ||  
 || employee_display_name || Log > User > Name  ||
 || employee_id || Log > User > UserId  || 
