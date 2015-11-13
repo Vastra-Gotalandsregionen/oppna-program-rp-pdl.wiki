@@ -2,29 +2,7 @@
 #Systemdokumentation PDL-tjänsten i Regionportalen
 *Innehåll*
 
-*Systemdokumentation PDL-tjänsten i Regionportalen
- *Bakgrund och ändamål
- *Funktionsbeskrivning
- *Användargränssnitt
- *Översiktlig systembeskrivning
- *Informations- och verksamhetslogik
- *HSA Medarbetaruppdrag
- *Datalagring
- *Installation
- *Konfiguration
- *Felhantering
-  *En källa med patientinformation svarar med poster otillräcklig data
-  *En tjänst med patientinformation är ej åtkomlig
-  *En eller flera tjänster i Säkerhetstjänsterna svarar ej
-  *Tjänst som ger HSA-medarbetaruppdrag finns ej att tillgå
- *Loggning
- * Fält som ingår i loggtjänsten 
-  * UNDERSÖKNINGSRESULTAT 
- * Loggtjänsten i Säkerhetstjänsterna 
- * Skillnad mellan Loggtjänst i Säkerhetstjänsten och i PDL-tjänstens logg 
- *Lokala utvecklingsmiljö
- *Säkerhet
- *Kvarstående utvecklingspunkter
+<ul><li><a href="#Systemdokumentation_PDL-tjänsten_i_Regionportalen">Systemdokumentation PDL-tjänsten i Regionportalen</a></li><ul><li><a href="#Bakgrund_och_ändamål">Bakgrund och ändamål</a></li><li><a href="#Funktionsbeskrivning">Funktionsbeskrivning</a></li><li><a href="#Användargränssnitt">Användargränssnitt</a></li><li><a href="#Översiktlig_systembeskrivning">Översiktlig systembeskrivning</a></li><li><a href="#Informations-_och_verksamhetslogik">Informations- och verksamhetslogik</a></li><li><a href="#HSA_Medarbetaruppdrag">HSA Medarbetaruppdrag</a></li><li><a href="#Datalagring">Datalagring</a></li><li><a href="#Installation">Installation</a></li><li><a href="#Konfiguration">Konfiguration</a></li><li><a href="#Felhantering">Felhantering</a></li><ul><li><a href="#En_källa_med_patientinformation_svarar_med_poster_otillräcklig">En källa med patientinformation svarar med poster otillräcklig data</a></li><li><a href="#En_tjänst_med_patientinformation_är_ej_åtkomlig">En tjänst med patientinformation är ej åtkomlig</a></li><li><a href="#En_eller_flera_tjänster_i_Säkerhetstjänsterna_svarar_ej">En eller flera tjänster i Säkerhetstjänsterna svarar ej</a></li><li><a href="#Tjänst_som_ger_HSA-medarbetaruppdrag_finns_ej_att_tillgå">Tjänst som ger HSA-medarbetaruppdrag finns ej att tillgå</a></li></ul><li><a href="#Loggning">Loggning</a></li><li><a href="#Fält_som_ingår_i_loggtjänsten">Fält som ingår i loggtjänsten</a></li><li><a href="#Loggtjänsten_i_Säkerhetstjänsterna">Loggtjänsten i Säkerhetstjänsterna</a></li><li><a href="#Skillnad_mellan_Loggtjänst_i_Säkerhetstjänsten_och_i_PDL-tjä">Skillnad mellan Loggtjänst i Säkerhetstjänsten och i PDL-tjänstens logg</a></li><li><a href="#Lokala_utvecklingsmiljö">Lokala utvecklingsmiljö</a></li><li><a href="#Säkerhet">Säkerhet</a></li><li><a href="#Kvarstående_utvecklingspunkter">Kvarstående utvecklingspunkter</a></li></ul></ul>
 
 ##Bakgrund och ändamål
 Patientdatalagen syftar till att reglera hur vårdpersonal tar del av patientinformation. 
