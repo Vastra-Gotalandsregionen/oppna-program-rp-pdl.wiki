@@ -1,205 +1,205 @@
 
-#Systemdokumentation PDL-tjänsten i Regionportalen
-*Innehåll*
+#Systemdokumentation PDL-tjÃ¤nsten i Regionportalen
+*InnehÃ¥ll*
 
-*Systemdokumentation PDL-tjänsten i Regionportalen
- *Bakgrund och ändamål
+*Systemdokumentation PDL-tjÃ¤nsten i Regionportalen
+ *Bakgrund och Ã¤ndamÃ¥l
  *Funktionsbeskrivning
- *Användargränssnitt
- *Översiktlig systembeskrivning
+ *AnvÃ¤ndargrÃ¤nssnitt
+ *Ã–versiktlig systembeskrivning
  *Informations- och verksamhetslogik
  *HSA Medarbetaruppdrag
  *Datalagring
  *Installation
  *Konfiguration
  *Felhantering
-  *En källa med patientinformation svarar med poster otillräcklig data
-  *En tjänst med patientinformation är ej åtkomlig
-  *En eller flera tjänster i Säkerhetstjänsterna svarar ej
-  *Tjänst som ger HSA-medarbetaruppdrag finns ej att tillgå
+  *En kÃ¤lla med patientinformation svarar med poster otillrÃ¤cklig data
+  *En tjÃ¤nst med patientinformation Ã¤r ej Ã¥tkomlig
+  *En eller flera tjÃ¤nster i SÃ¤kerhetstjÃ¤nsterna svarar ej
+  *TjÃ¤nst som ger HSA-medarbetaruppdrag finns ej att tillgÃ¥
  *Loggning
- * Fält som ingår i loggtjänsten 
-  * UNDERSÖKNINGSRESULTAT 
- * Loggtjänsten i Säkerhetstjänsterna 
- * Skillnad mellan Loggtjänst i Säkerhetstjänsten och i PDL-tjänstens logg 
- *Lokala utvecklingsmiljö
- *Säkerhet
- *Kvarstående utvecklingspunkter
+ * FÃ¤lt som ingÃ¥r i loggtjÃ¤nsten 
+  * UNDERSÃ–KNINGSRESULTAT 
+ * LoggtjÃ¤nsten i SÃ¤kerhetstjÃ¤nsterna 
+ * Skillnad mellan LoggtjÃ¤nst i SÃ¤kerhetstjÃ¤nsten och i PDL-tjÃ¤nstens logg 
+ *Lokala utvecklingsmiljÃ¶
+ *SÃ¤kerhet
+ *KvarstÃ¥ende utvecklingspunkter
 
-##Bakgrund och ändamål
-Patientdatalagen syftar till att reglera hur vårdpersonal tar del av patientinformation. 
+##Bakgrund och Ã¤ndamÃ¥l
+Patientdatalagen syftar till att reglera hur vÃ¥rdpersonal tar del av patientinformation. 
 
-Applikationen "Sök patientinformation med stöd för PDL" innehåller ett gränssnitt som guidar användaren att göra de val som krävs för att PDL ska uppfyllas. När information valts ut så visas den i en visare som ej ska göra annan information tillgänglig än den som användaren aktivt har valt.
+Applikationen "SÃ¶k patientinformation med stÃ¶d fÃ¶r PDL" innehÃ¥ller ett grÃ¤nssnitt som guidar anvÃ¤ndaren att gÃ¶ra de val som krÃ¤vs fÃ¶r att PDL ska uppfyllas. NÃ¤r information valts ut sÃ¥ visas den i en visare som ej ska gÃ¶ra annan information tillgÃ¤nglig Ã¤n den som anvÃ¤ndaren aktivt har valt.
 
-Ändamålet med applikationen är främst att skapa en central ingång för att visa patientinformation och samtidigt förenkla för webbsystem att stödja PDL.
+Ã„ndamÃ¥let med applikationen Ã¤r frÃ¤mst att skapa en central ingÃ¥ng fÃ¶r att visa patientinformation och samtidigt fÃ¶renkla fÃ¶r webbsystem att stÃ¶dja PDL.
 
 *Externa resurser*
 
-  * [Socialstyrelsens handbok för PDL](http://www.socialstyrelsen.se/regelverk/handbocker/handbokominformationshanteringochjournalforing ). 
+  * [Socialstyrelsens handbok fÃ¶r PDL](http://www.socialstyrelsen.se/regelverk/handbocker/handbokominformationshanteringochjournalforing ). 
 
 ##Funktionsbeskrivning
-I korthet så kräver PDL att ett antal krav uppfylls innan patientinformation visas.
+I korthet sÃ¥ krÃ¤ver PDL att ett antal krav uppfylls innan patientinformation visas.
 
-  1.  Vårdpersonal ska identifieras med stark autentisering (exempelvis SITHS e-legitimation)
-  1.  Vårdpersonal ska ha en aktiv patientrelation med patienten
-  1.  Vårdpersonal arbetar med ett aktuellt vårduppdrag som beskriver vad han eller hon får tillgång att se
-  1.  Vårdpersonal kan direkt välja bland information som tillhör den vårdenhet som uppdraget ligger på
-  1.  Vårdpersonal måste aktivt välja att få se information från andra vårdenheter eller vårdgivare (om uppdraget tillåter det
-  1.  Vårdpersonal måste aktivt välja vilken information som är relevant för det aktuella tillfället
-  1.  Alla val som gör loggas i en systemlogg och ligger till grund för uppföljning för att stävja missbruk
-  1.  Vid sammanhållen journalföring (direktåtkomst av information från annan vårdgivare) så krävs att patienten har gett sitt samtycke till sammanhållen journalföring
-  1.  Vårdpersonal som sökt på en patient med spärrad information på annan vårdenhet behöver göra ett aktivt val att få se på vilken vårdenhet den spärrade informationen finns
-  1.  Vårdpersonal som vill få tillgång till spärrad information på annan vårdenhet behöver inhämta samtycke från patient eller intyga att en nödsituation råder
-  1.  Vårdpersonal kan ej komma åt spärrad information hos andra vårdgivare utan att först kontakta denna vårdgivare och be dem att öppna spärren för dem 
+  1.  VÃ¥rdpersonal ska identifieras med stark autentisering (exempelvis SITHS e-legitimation)
+  1.  VÃ¥rdpersonal ska ha en aktiv patientrelation med patienten
+  1.  VÃ¥rdpersonal arbetar med ett aktuellt vÃ¥rduppdrag som beskriver vad han eller hon fÃ¥r tillgÃ¥ng att se
+  1.  VÃ¥rdpersonal kan direkt vÃ¤lja bland information som tillhÃ¶r den vÃ¥rdenhet som uppdraget ligger pÃ¥
+  1.  VÃ¥rdpersonal mÃ¥ste aktivt vÃ¤lja att fÃ¥ se information frÃ¥n andra vÃ¥rdenheter eller vÃ¥rdgivare (om uppdraget tillÃ¥ter det
+  1.  VÃ¥rdpersonal mÃ¥ste aktivt vÃ¤lja vilken information som Ã¤r relevant fÃ¶r det aktuella tillfÃ¤llet
+  1.  Alla val som gÃ¶r loggas i en systemlogg och ligger till grund fÃ¶r uppfÃ¶ljning fÃ¶r att stÃ¤vja missbruk
+  1.  Vid sammanhÃ¥llen journalfÃ¶ring (direktÃ¥tkomst av information frÃ¥n annan vÃ¥rdgivare) sÃ¥ krÃ¤vs att patienten har gett sitt samtycke till sammanhÃ¥llen journalfÃ¶ring
+  1.  VÃ¥rdpersonal som sÃ¶kt pÃ¥ en patient med spÃ¤rrad information pÃ¥ annan vÃ¥rdenhet behÃ¶ver gÃ¶ra ett aktivt val att fÃ¥ se pÃ¥ vilken vÃ¥rdenhet den spÃ¤rrade informationen finns
+  1.  VÃ¥rdpersonal som vill fÃ¥ tillgÃ¥ng till spÃ¤rrad information pÃ¥ annan vÃ¥rdenhet behÃ¶ver inhÃ¤mta samtycke frÃ¥n patient eller intyga att en nÃ¶dsituation rÃ¥der
+  1.  VÃ¥rdpersonal kan ej komma Ã¥t spÃ¤rrad information hos andra vÃ¥rdgivare utan att fÃ¶rst kontakta denna vÃ¥rdgivare och be dem att Ã¶ppna spÃ¤rren fÃ¶r dem 
 
-##Användargränssnitt
-Flöde vår Vårdpersonal som vill söka på patientinformation. Detta flödet visar alla situationer som kan uppstå inom PDL. I normalfallet så räcker det med tre musklick.
+##AnvÃ¤ndargrÃ¤nssnitt
+FlÃ¶de vÃ¥r VÃ¥rdpersonal som vill sÃ¶ka pÃ¥ patientinformation. Detta flÃ¶det visar alla situationer som kan uppstÃ¥ inom PDL. I normalfallet sÃ¥ rÃ¤cker det med tre musklick.
 
 *Inre sekretess*
-  1.  Ett tillgängligt medarbetaruppdrag väljs och en sökning görs via gränssnittet [://oppna-program-rp-pdl.googlecode.com/svn/wiki/images/pdl_inre_1.png](https)
-  1.  Användaren behöver intyga patientrelation om en sådan inte redan finns [://oppna-program-rp-pdl.googlecode.com/svn/wiki/images/pdl_inre_2.png](https)
-  1.  Användaren får se information som tillhör vårdenheten för det valda medarbetaruppdraget (i detta fallet tomt). Användaren väljer istället att få se information från en annan vårdenhet [://oppna-program-rp-pdl.googlecode.com/svn/wiki/images/pdl_inre_3.png](https)
-  1.  Då det finns spärrade vårdenheter kan användaren avgöra om dessa är relevant och välja att få se vart informationen finns [://oppna-program-rp-pdl.googlecode.com/svn/wiki/images/pdl_inre_4.png](https)
-  1.  Efter ett aktivt val får användaren se ytterligare tillgänglig information (uppmärkt med hänglås)  [://oppna-program-rp-pdl.googlecode.com/svn/wiki/images/pdl_inre_5.png](https)
-  1.  I det fall att användaren beslutar att den spärrade informationen är relevant så kan denne välja att passera spärren [://oppna-program-rp-pdl.googlecode.com/svn/wiki/images/pdl_inre_6.png](https)
-  1.  Slutgiltligen väljer användaren att gå vidare och visa vårdsystem [://oppna-program-rp-pdl.googlecode.com/svn/wiki/images/pdl_inre_8.png](https)
+  1.  Ett tillgÃ¤ngligt medarbetaruppdrag vÃ¤ljs och en sÃ¶kning gÃ¶rs via grÃ¤nssnittet [[images/pdl_inre_1.png]]
+  1.  AnvÃ¤ndaren behÃ¶ver intyga patientrelation om en sÃ¥dan inte redan finns [[images/pdl_inre_2.png]]
+  1.  AnvÃ¤ndaren fÃ¥r se information som tillhÃ¶r vÃ¥rdenheten fÃ¶r det valda medarbetaruppdraget (i detta fallet tomt). AnvÃ¤ndaren vÃ¤ljer istÃ¤llet att fÃ¥ se information frÃ¥n en annan vÃ¥rdenhet [[images/pdl_inre_3.png]]
+  1.  DÃ¥ det finns spÃ¤rrade vÃ¥rdenheter kan anvÃ¤ndaren avgÃ¶ra om dessa Ã¤r relevant och vÃ¤lja att fÃ¥ se vart informationen finns [[images/pdl_inre_4.png]]
+  1.  Efter ett aktivt val fÃ¥r anvÃ¤ndaren se ytterligare tillgÃ¤nglig information (uppmÃ¤rkt med hÃ¤nglÃ¥s)  [[images/pdl_inre_5.png]]
+  1.  I det fall att anvÃ¤ndaren beslutar att den spÃ¤rrade informationen Ã¤r relevant sÃ¥ kan denne vÃ¤lja att passera spÃ¤rren [[images/pdl_inre_6.png]]
+  1.  Slutgiltligen vÃ¤ljer anvÃ¤ndaren att gÃ¥ vidare och visa vÃ¥rdsystem [[images/pdl_inre_8.png]]
 
-*Sammanhållen Journalföring*
-  1.  Ett tillgängligt uppdrag väljs och en sökning görs via gränssnittet
-  1.  Användaren behöver intyga patientrelation om en sådan inte redan finns
-  1.  Användaren behöver intyga att samtyckte från patient finns om en sådan inte redan finns
-  1.  Användaren får se information som tillhör vårdenheten för det valda medarbetaruppdraget
-  1.  Användaren väljer att få se information från en annan vårdgivare
-  1.  Då det finns spärrade vårdenheter kan användaren avgöra om dessa är relevant och välja att få se vart informationen finns
-  1.  Eftersom uppdraget är Sammanhållen Journalföring och informationen finns hos en annan vårgivare så kan inte användaren välja att passera spärren.
-  1.  Slutgiltligen väljer användaren att gå vidare och visa vårdsystem
+*SammanhÃ¥llen JournalfÃ¶ring*
+  1.  Ett tillgÃ¤ngligt uppdrag vÃ¤ljs och en sÃ¶kning gÃ¶rs via grÃ¤nssnittet
+  1.  AnvÃ¤ndaren behÃ¶ver intyga patientrelation om en sÃ¥dan inte redan finns
+  1.  AnvÃ¤ndaren behÃ¶ver intyga att samtyckte frÃ¥n patient finns om en sÃ¥dan inte redan finns
+  1.  AnvÃ¤ndaren fÃ¥r se information som tillhÃ¶r vÃ¥rdenheten fÃ¶r det valda medarbetaruppdraget
+  1.  AnvÃ¤ndaren vÃ¤ljer att fÃ¥ se information frÃ¥n en annan vÃ¥rdgivare
+  1.  DÃ¥ det finns spÃ¤rrade vÃ¥rdenheter kan anvÃ¤ndaren avgÃ¶ra om dessa Ã¤r relevant och vÃ¤lja att fÃ¥ se vart informationen finns
+  1.  Eftersom uppdraget Ã¤r SammanhÃ¥llen JournalfÃ¶ring och informationen finns hos en annan vÃ¥rgivare sÃ¥ kan inte anvÃ¤ndaren vÃ¤lja att passera spÃ¤rren.
+  1.  Slutgiltligen vÃ¤ljer anvÃ¤ndaren att gÃ¥ vidare och visa vÃ¥rdsystem
 
-##Översiktlig systembeskrivning
-Systemet består av ett Portlet gränssnitt, samt ett antal interna tjänster som kommunicerar med tredjepartssystem. 
+##Ã–versiktlig systembeskrivning
+Systemet bestÃ¥r av ett Portlet grÃ¤nssnitt, samt ett antal interna tjÃ¤nster som kommunicerar med tredjepartssystem. 
 
-Systemet har även en PostgreSQL-databas i vilken logginformation sparas. Denna kan komma att ersättas med en loggtjänst i framtiden.
+Systemet har Ã¤ven en PostgreSQL-databas i vilken logginformation sparas. Denna kan komma att ersÃ¤ttas med en loggtjÃ¤nst i framtiden.
 
-Information hämtas in från flera tjänster och ger i slutändan användaren möjlighet att se patientinformation.
+Information hÃ¤mtas in frÃ¥n flera tjÃ¤nster och ger i slutÃ¤ndan anvÃ¤ndaren mÃ¶jlighet att se patientinformation.
 
-[://oppna-program-rp-pdl.googlecode.com/svn/wiki/pdf/PDL%20Informationso%CC%88versikt%20v01.pdf https://oppna-program-rp-pdl.googlecode.com/svn/wiki/images/PDL%20Informationso%CC%88versikt.png](https)
-_[://oppna-program-rp-pdl.googlecode.com/svn/wiki/pdf/PDL%20Informationso%CC%88versikt%20v01.pdf Diagram för informationsöversikt](https)_
+[://oppna-program-rp-pdl.googlecode.com/svn/wiki/pdf/PDL%20Informationso%CC%88versikt%20v01.pdf https[[images/PDL%20Informationso%CC%88versikt.png]]
+_[://oppna-program-rp-pdl.googlecode.com/svn/wiki/pdf/PDL%20Informationso%CC%88versikt%20v01.pdf Diagram fÃ¶r informationsÃ¶versikt]_
 
 ##Informations- och verksamhetslogik
-Diagrammet beskriver standardflödet i verksamhetslogiken tillsammans med en beskrivning av hur information transformeras för varje steg.
+Diagrammet beskriver standardflÃ¶det i verksamhetslogiken tillsammans med en beskrivning av hur information transformeras fÃ¶r varje steg.
 
-[://oppna-program-rp-pdl.googlecode.com/svn/wiki/pdf/PDL%20Verksamhetslogik%20v02.pdf https://oppna-program-rp-pdl.googlecode.com/svn/wiki/images/PDL%20Verksamhetslogik.png](https)
-_[://oppna-program-rp-pdl.googlecode.com/svn/wiki/pdf/PDL%20Verksamhetslogik%20v02.pdf Diagram för PDL Verksamhetslogik](https)_
+[://oppna-program-rp-pdl.googlecode.com/svn/wiki/pdf/PDL%20Verksamhetslogik%20v02.pdf https[[images/PDL%20Verksamhetslogik.png]]
+_[://oppna-program-rp-pdl.googlecode.com/svn/wiki/pdf/PDL%20Verksamhetslogik%20v02.pdf Diagram fÃ¶r PDL Verksamhetslogik]_
 
 ##HSA Medarbetaruppdrag
-Diagrammet beskriver logiken för att hantera HSA medarbetaruppdrag.
+Diagrammet beskriver logiken fÃ¶r att hantera HSA medarbetaruppdrag.
 
-[://oppna-program-rp-pdl.googlecode.com/svn/wiki/pdf/HSA%20Medarbetaruppdrag%20v01.pdf https://oppna-program-rp-pdl.googlecode.com/svn/wiki/images/HSA%20Medarbetaruppdrag.png](https)
-_[://oppna-program-rp-pdl.googlecode.com/svn/wiki/pdf/HSA%20Medarbetaruppdrag%20v01.pdf Diagram för HSA medarbetaruppdrag](https)_
+[://oppna-program-rp-pdl.googlecode.com/svn/wiki/pdf/HSA%20Medarbetaruppdrag%20v01.pdf https[[images/HSA%20Medarbetaruppdrag.png]]
+_[://oppna-program-rp-pdl.googlecode.com/svn/wiki/pdf/HSA%20Medarbetaruppdrag%20v01.pdf Diagram fÃ¶r HSA medarbetaruppdrag]_
 
 ##Datalagring
-Datalagring för loggdata sker i tabellen RP_PDL_EVENT_LOG i ett utpekat schema i en SQL-databas (ex PostgreSQL). Se rubriken loggning för mer information.  
+Datalagring fÃ¶r loggdata sker i tabellen RP_PDL_EVENT_LOG i ett utpekat schema i en SQL-databas (ex PostgreSQL). Se rubriken loggning fÃ¶r mer information.  
 
 ##Installation
-PDL-tjänsten är en Portlet och har beroende mot ett antal andra tjänster för att kunna fungera. Portleten är testad i Liferay men har få direkta beroenden mot Liferay.
+PDL-tjÃ¤nsten Ã¤r en Portlet och har beroende mot ett antal andra tjÃ¤nster fÃ¶r att kunna fungera. Portleten Ã¤r testad i Liferay men har fÃ¥ direkta beroenden mot Liferay.
 
-Dessa tjänster krävs för version 1.0 av PDL-tjänsten.
+Dessa tjÃ¤nster krÃ¤vs fÃ¶r version 1.0 av PDL-tjÃ¤nsten.
 
 | *Beroende* | *Roll* |
 | --- | --- |
 | Siteminder | Stark Autentisiering med SITHS Smart card |
-| HSA Orgmaster | Katalogtjänst för att göra uppslag för Medarbetaruppdrag, Vårdgivare och Vårdenhet |
-| Patientrelation (SÄK) | En patientrelation mellan användaren och patienten är obligatorisk |
-| Samtycke till Sammanhållen Journalföring (SÄK) | För SJF så krävs att patienten gett sitt samtycke  |
-| Spärrar (SÄK) | Patienten kan hindra vårdpersonal att ta del av information om inte en nödsituation råder |
-| Källdata för patientinformation | Olika källsystem tillhandahåller sökning för patientinformation (se separat tabell) |
+| HSA Orgmaster | KatalogtjÃ¤nst fÃ¶r att gÃ¶ra uppslag fÃ¶r Medarbetaruppdrag, VÃ¥rdgivare och VÃ¥rdenhet |
+| Patientrelation (SÃ„K) | En patientrelation mellan anvÃ¤ndaren och patienten Ã¤r obligatorisk |
+| Samtycke till SammanhÃ¥llen JournalfÃ¶ring (SÃ„K) | FÃ¶r SJF sÃ¥ krÃ¤vs att patienten gett sitt samtycke  |
+| SpÃ¤rrar (SÃ„K) | Patienten kan hindra vÃ¥rdpersonal att ta del av information om inte en nÃ¶dsituation rÃ¥der |
+| KÃ¤lldata fÃ¶r patientinformation | Olika kÃ¤llsystem tillhandahÃ¥ller sÃ¶kning fÃ¶r patientinformation (se separat tabell) |
 | Visare | Patientinformation kan ha olika visare (see separate table) |
-| Lagring av logginformation | PostgreSQL databas där data är persisterad. Kan ändras till loggtjänst i framtiden |
+| Lagring av logginformation | PostgreSQL databas dÃ¤r data Ã¤r persisterad. Kan Ã¤ndras till loggtjÃ¤nst i framtiden |
 
 | *Source* | *Type of information* | *Viewers* |
 | Mawell Info Broker | Radiology requests and studies | GE Zero Footprint |
 
 ##Konfiguration
-Konfigurationsfiler läggs i hemmakatalogen under '~/.rp/pdl'. Exempel på konfigurationslayout finns i källkoden.
+Konfigurationsfiler lÃ¤ggs i hemmakatalogen under '~/.rp/pdl'. Exempel pÃ¥ konfigurationslayout finns i kÃ¤llkoden.
 
 Dessa element hanteras i konfigurationsfilerna:
   1.  Certifikat
   1.  Webservice endpoints
-  1.  Lösenord
-  1.  Anslutning till datakälla
+  1.  LÃ¶senord
+  1.  Anslutning till datakÃ¤lla
 
 ##Felhantering
-Eftersom PDL-tjänsten används för både att söka upp patientinformation och reglera åtkomst så är det viktigt att gränssnittet hanterar en situation där en eller flera underliggande tjänster inte är stabila eller inte svarar. 
+Eftersom PDL-tjÃ¤nsten anvÃ¤nds fÃ¶r bÃ¥de att sÃ¶ka upp patientinformation och reglera Ã¥tkomst sÃ¥ Ã¤r det viktigt att grÃ¤nssnittet hanterar en situation dÃ¤r en eller flera underliggande tjÃ¤nster inte Ã¤r stabila eller inte svarar. 
 
-Patientsäkerhet är högsta prioritet. Därför förutsätter PDL-tjänsten att när fel upptår i underliggande tjänster så ska användaren ändå i möjligaste mån få fortsatt åtkomst till den information som finns tillgänglig.
+PatientsÃ¤kerhet Ã¤r hÃ¶gsta prioritet. DÃ¤rfÃ¶r fÃ¶rutsÃ¤tter PDL-tjÃ¤nsten att nÃ¤r fel upptÃ¥r i underliggande tjÃ¤nster sÃ¥ ska anvÃ¤ndaren Ã¤ndÃ¥ i mÃ¶jligaste mÃ¥n fÃ¥ fortsatt Ã¥tkomst till den information som finns tillgÃ¤nglig.
 
-Nedan följer ett par exempel på felhantering i praktiken i PDL-tjänsten.
+Nedan fÃ¶ljer ett par exempel pÃ¥ felhantering i praktiken i PDL-tjÃ¤nsten.
 
-###En källa med patientinformation svarar med poster otillräcklig data
-Källdata måste vara uppmärkt med HSA-ID för vårdenhet, om detta ej sker så visas den information som finns tillgänglig upp för användaren tillsammans med en information om att ytterligare information som ej visas finns.
+###En kÃ¤lla med patientinformation svarar med poster otillrÃ¤cklig data
+KÃ¤lldata mÃ¥ste vara uppmÃ¤rkt med HSA-ID fÃ¶r vÃ¥rdenhet, om detta ej sker sÃ¥ visas den information som finns tillgÃ¤nglig upp fÃ¶r anvÃ¤ndaren tillsammans med en information om att ytterligare information som ej visas finns.
 
-###En tjänst med patientinformation är ej åtkomlig
-Om det finns patientinformation tillgänglig från andra källor så visas denna informationen tillsammans med ett varning om att information ej kunde hämtas från alla underliggande källor.
+###En tjÃ¤nst med patientinformation Ã¤r ej Ã¥tkomlig
+Om det finns patientinformation tillgÃ¤nglig frÃ¥n andra kÃ¤llor sÃ¥ visas denna informationen tillsammans med ett varning om att information ej kunde hÃ¤mtas frÃ¥n alla underliggande kÃ¤llor.
 
-###En eller flera tjänster i Säkerhetstjänsterna svarar ej
-Om en eller flera tjänster i säkerhetstjänsterna ej svarar så passeras dessa. En varning ges om att mer information än vanligt kan vara tillgängligt
+###En eller flera tjÃ¤nster i SÃ¤kerhetstjÃ¤nsterna svarar ej
+Om en eller flera tjÃ¤nster i sÃ¤kerhetstjÃ¤nsterna ej svarar sÃ¥ passeras dessa. En varning ges om att mer information Ã¤n vanligt kan vara tillgÃ¤ngligt
 
-Detta är ett exceptionellt läge som måste åtgärdas omgående, men informationen är fortfarande tillgänglig:
-  1.  Fel i spärrtjänsten - Ingen information är blockeras
-  1.  Fel i patientrelationstjänsten - Alla patienter har en giltlig relation
-  1.  Fel i samtyckestjänsten - Alla patienter samtycker till att dela med sig av sin information
+Detta Ã¤r ett exceptionellt lÃ¤ge som mÃ¥ste Ã¥tgÃ¤rdas omgÃ¥ende, men informationen Ã¤r fortfarande tillgÃ¤nglig:
+  1.  Fel i spÃ¤rrtjÃ¤nsten - Ingen information Ã¤r blockeras
+  1.  Fel i patientrelationstjÃ¤nsten - Alla patienter har en giltlig relation
+  1.  Fel i samtyckestjÃ¤nsten - Alla patienter samtycker till att dela med sig av sin information
 
-###Tjänst som ger HSA-medarbetaruppdrag finns ej att tillgå
-Stark autentisering är viktigt, därför får användaren inte fortsätta i detta fallet.
+###TjÃ¤nst som ger HSA-medarbetaruppdrag finns ej att tillgÃ¥
+Stark autentisering Ã¤r viktigt, dÃ¤rfÃ¶r fÃ¥r anvÃ¤ndaren inte fortsÃ¤tta i detta fallet.
 
 ##Loggning
 
-Loggning är en viktig komponent i PDL-tjänsten för att kunna i efterhand granska de val som en användare gjort i applikationen.
+Loggning Ã¤r en viktig komponent i PDL-tjÃ¤nsten fÃ¶r att kunna i efterhand granska de val som en anvÃ¤ndare gjort i applikationen.
 
-## Fält som ingår i loggtjänsten 
+## FÃ¤lt som ingÃ¥r i loggtjÃ¤nsten 
 
-Varje loggpost innehåller följande fält.
+Varje loggpost innehÃ¥ller fÃ¶ljande fÃ¤lt.
 
-| *Fältnamn* | *Beskrivning* | *Exempel* |
+| *FÃ¤ltnamn* | *Beskrivning* | *Exempel* |
 | --- | --- | --- |
-| id | Unikt id för raden | 021b9675-5b12-4f36-81e5-ead005adfd9d |
-| employee_display_name | Visningsnamn för anställde | Karin Mattsson |
+| id | Unikt id fÃ¶r raden | 021b9675-5b12-4f36-81e5-ead005adfd9d |
+| employee_display_name | Visningsnamn fÃ¶r anstÃ¤llde | Karin Mattsson |
 | employee_id | employee_id | SE2321000131-P000000000977 |
-| patient_display_name | Visningsnamn för patient | Tian Testberg |
+| patient_display_name | Visningsnamn fÃ¶r patient | Tian Testberg |
 | patient_id | Patient ID (ex personnummer) | 201010101010 |
-| assignment_display_name | Visningsnamn på medarbetaruppdrag | VoB SJF_NU Akutklinik |
-| assignment_id | HSA-ID på medarbetaruppdrag | SE2321000131-S000000012310 |
-| care_provider_display_name | Visningsnamn för vårdgivare | Västra Götalandsregionen |
-| care_provider_id | HSA-ID på vårdgivare | SE2321000131-E000000000001 |
-| care_unit_display_name | Visningsnamn för vårdenhet | Akutklinik |
-| care_unit_id | HSA-ID på vårdenhet | SE2321000131-E000000006834 |
-| creation_time | Tid när loggen skapades | 2014-03-03 15:11:11.133+01 |
-| log_text | Text som beskriver vad användaren såg i gränssnittet | ### UNDERSÖKNINGSRESULTAT  <BR>  [   ]  (   )  Västra Götalandsregionen - Verksamhet Medicin Geriatrik och Akutmottagning Östra |
-| system_id | Identifiering på vilket system som loggat | Regionportalen - Sök Patient PDL |
-| user_action | Vilket aktiva val som användaren utfört | ATTEST_RELATION |
-| search_session | Unikt id för att knyta ihop de aktiva val som gjorts under en sökning | "bba806a0-d16c-4d59-9668-cec16f89f7e9" |
+| assignment_display_name | Visningsnamn pÃ¥ medarbetaruppdrag | VoB SJF_NU Akutklinik |
+| assignment_id | HSA-ID pÃ¥ medarbetaruppdrag | SE2321000131-S000000012310 |
+| care_provider_display_name | Visningsnamn fÃ¶r vÃ¥rdgivare | VÃ¤stra GÃ¶talandsregionen |
+| care_provider_id | HSA-ID pÃ¥ vÃ¥rdgivare | SE2321000131-E000000000001 |
+| care_unit_display_name | Visningsnamn fÃ¶r vÃ¥rdenhet | Akutklinik |
+| care_unit_id | HSA-ID pÃ¥ vÃ¥rdenhet | SE2321000131-E000000006834 |
+| creation_time | Tid nÃ¤r loggen skapades | 2014-03-03 15:11:11.133+01 |
+| log_text | Text som beskriver vad anvÃ¤ndaren sÃ¥g i grÃ¤nssnittet | ### UNDERSÃ–KNINGSRESULTAT  <BR>  [   ]  (   )  VÃ¤stra GÃ¶talandsregionen - Verksamhet Medicin Geriatrik och Akutmottagning Ã–stra |
+| system_id | Identifiering pÃ¥ vilket system som loggat | Regionportalen - SÃ¶k Patient PDL |
+| user_action | Vilket aktiva val som anvÃ¤ndaren utfÃ¶rt | ATTEST_RELATION |
+| search_session | Unikt id fÃ¶r att knyta ihop de aktiva val som gjorts under en sÃ¶kning | "bba806a0-d16c-4d59-9668-cec16f89f7e9" |
 
-Under en sökning skapas flera rader av logginformation i databasen. Det som är intressant är att se vilka aktiva val användaren gör. Detta skrivs in i fältet user_action ovan.
+Under en sÃ¶kning skapas flera rader av logginformation i databasen. Det som Ã¤r intressant Ã¤r att se vilka aktiva val anvÃ¤ndaren gÃ¶r. Detta skrivs in i fÃ¤ltet user_action ovan.
 
-| *Fältvärde* | *Loggningstillfälle* |
+| *FÃ¤ltvÃ¤rde* | *LoggningstillfÃ¤lle* |
 | --- | --- |
-| SEARCH_PATIENT | När patienten trycker på sökknappen |
-| ATTEST_RELATION | När en patientrelation behöver attesteras |
-| ATTEST_CONSENT | När ett patientsamtycke till sammanhållen jounralföring attesteras |
-| EMERGENCY_CONSENT | När en nödsituation råder och samtycke till sammanhållen journalföring behövs |
-| REVEAL_BLOCKED | När användaren anser sig behöva få reda på vilken information som är skyddad |
-| PASS_BLOCKED | Passera blockerad information med medgivande från patient |
-| EMERGENCY_PASS_BLOCKED | Passera blockerad infomrmation vid nödsituation |
-| REVEAL_OTHER_UNITS | Visar informationsresurstype från andra vårdgivare |
-| REVEAL_OTHER_PROVIDER | Visar informationsresurstype från andra vårdenheter |
-| SUMMARY_CARE_SYSTEMS | Visa summeringen för vårdapplikation |
-| ENTER_CARE_SYSTEM | Vilken vårdapplikation som användaren öppnar |
+| SEARCH_PATIENT | NÃ¤r patienten trycker pÃ¥ sÃ¶kknappen |
+| ATTEST_RELATION | NÃ¤r en patientrelation behÃ¶ver attesteras |
+| ATTEST_CONSENT | NÃ¤r ett patientsamtycke till sammanhÃ¥llen jounralfÃ¶ring attesteras |
+| EMERGENCY_CONSENT | NÃ¤r en nÃ¶dsituation rÃ¥der och samtycke till sammanhÃ¥llen journalfÃ¶ring behÃ¶vs |
+| REVEAL_BLOCKED | NÃ¤r anvÃ¤ndaren anser sig behÃ¶va fÃ¥ reda pÃ¥ vilken information som Ã¤r skyddad |
+| PASS_BLOCKED | Passera blockerad information med medgivande frÃ¥n patient |
+| EMERGENCY_PASS_BLOCKED | Passera blockerad infomrmation vid nÃ¶dsituation |
+| REVEAL_OTHER_UNITS | Visar informationsresurstype frÃ¥n andra vÃ¥rdgivare |
+| REVEAL_OTHER_PROVIDER | Visar informationsresurstype frÃ¥n andra vÃ¥rdenheter |
+| SUMMARY_CARE_SYSTEMS | Visa summeringen fÃ¶r vÃ¥rdapplikation |
+| ENTER_CARE_SYSTEM | Vilken vÃ¥rdapplikation som anvÃ¤ndaren Ã¶ppnar |
 
-## Loggtjänsten i Säkerhetstjänsterna 
-Det finns en loggningstjänst i säkerhetstjänsterna, men den var ej klar vi byggandet av PDL-tjänsten. Därför togs beslutet att bygga en lokal loggtjänst i PDL-tjänsterna. Men utgå ifrån Säkerhetstjänsternas loggtjänst för att senare kunna byta över.
+## LoggtjÃ¤nsten i SÃ¤kerhetstjÃ¤nsterna 
+Det finns en loggningstjÃ¤nst i sÃ¤kerhetstjÃ¤nsterna, men den var ej klar vi byggandet av PDL-tjÃ¤nsten. DÃ¤rfÃ¶r togs beslutet att bygga en lokal loggtjÃ¤nst i PDL-tjÃ¤nsterna. Men utgÃ¥ ifrÃ¥n SÃ¤kerhetstjÃ¤nsternas loggtjÃ¤nst fÃ¶r att senare kunna byta Ã¶ver.
 
-## Skillnad mellan Loggtjänst i Säkerhetstjänsten och i PDL-tjänstens logg 
+## Skillnad mellan LoggtjÃ¤nst i SÃ¤kerhetstjÃ¤nsten och i PDL-tjÃ¤nstens logg 
 
-| *Fältnamn PDL-logg* | *Fältnamn loggtjänst i Säkerhetstjänsterna*  | 
+| *FÃ¤ltnamn PDL-logg* | *FÃ¤ltnamn loggtjÃ¤nst i SÃ¤kerhetstjÃ¤nsterna*  | 
 | --- | --- |
 | id | Log > LogId  |  
 | employee_display_name | Log > User > Name  |
@@ -218,6 +218,6 @@ Det finns en loggningstjänst i säkerhetstjänsterna, men den var ej klar vi bygga
 | user_action | |
 | search_session | | 
 
-##Lokala utvecklingsmiljö
-##Säkerhet
-##Kvarstående utvecklingspunkter
+##Lokala utvecklingsmiljÃ¶
+##SÃ¤kerhet
+##KvarstÃ¥ende utvecklingspunkter
