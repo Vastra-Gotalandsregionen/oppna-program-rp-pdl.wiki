@@ -81,20 +81,20 @@ Systemet har även en PostgreSQL-databas i vilken logginformation sparas. Denna 
 
 Information hämtas in från flera tjänster och ger i slutändan användaren möjlighet att se patientinformation.
 
-[://oppna-program-rp-pdl.googlecode.com/svn/wiki/pdf/PDL%20Informationso%CC%88versikt%20v01.pdf https[[images/PDL%20Informationso%CC%88versikt.png]]
-_[://oppna-program-rp-pdl.googlecode.com/svn/wiki/pdf/PDL%20Informationso%CC%88versikt%20v01.pdf Diagram för informationsöversikt]_
+<a href="pdf/PDL Informationso versikt v01.pdf"> [[images/PDL Informationso¨versikt.png]] </a>
+<a href="pdf/PDL Informationso versikt v01.pdf"> Diagram för informationsöversikt</a>
 
 ##Informations- och verksamhetslogik
 Diagrammet beskriver standardflödet i verksamhetslogiken tillsammans med en beskrivning av hur information transformeras för varje steg.
 
-[://oppna-program-rp-pdl.googlecode.com/svn/wiki/pdf/PDL%20Verksamhetslogik%20v02.pdf https[[images/PDL%20Verksamhetslogik.png]]
-_[://oppna-program-rp-pdl.googlecode.com/svn/wiki/pdf/PDL%20Verksamhetslogik%20v02.pdf Diagram för PDL Verksamhetslogik]_
+<a href="pdf/PDL Verksamhetslogik v02.pdf"> [[images/PDL Verksamhetslogik.png]]</a>
+<a href="pdf/PDL Verksamhetslogik v02.pdf"> Diagram för PDL Verksamhetslogik</a>
 
 ##HSA Medarbetaruppdrag
 Diagrammet beskriver logiken för att hantera HSA medarbetaruppdrag.
 
-[://oppna-program-rp-pdl.googlecode.com/svn/wiki/pdf/HSA%20Medarbetaruppdrag%20v01.pdf https[[images/HSA%20Medarbetaruppdrag.png]]
-_[://oppna-program-rp-pdl.googlecode.com/svn/wiki/pdf/HSA%20Medarbetaruppdrag%20v01.pdf Diagram för HSA medarbetaruppdrag]_
+<a href="pdf/HSA Medarbetaruppdrag v01.pdf"> [[images/HSA Medarbetaruppdrag.png]]</a>
+<a href="pdf/HSA Medarbetaruppdrag v01.pdf"> Diagram för HSA medarbetaruppdrag</a>
 
 ##Datalagring
 Datalagring för loggdata sker i tabellen RP_PDL_EVENT_LOG i ett utpekat schema i en SQL-databas (ex PostgreSQL). Se rubriken loggning för mer information.  
