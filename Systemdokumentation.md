@@ -59,8 +59,8 @@ Systemet har även en PostgreSQL-databas i vilken logginformation sparas. Denna 
 
 Information hämtas in från flera tjänster och ger i slutändan användaren möjlighet att se patientinformation.
 
-<a href="pdf/PDL Informationso versikt v01.pdf"> [[images/PDL Informationsöversikt.png]] </a>
-<a href="pdf/PDL Informationso versikt v01.pdf"> Diagram för informationsöversikt</a>
+<a href="pdf/PDL-Informationsoversikt-v01.pdf"> [[images/PDL-Informationsoversikt.png]] </a>
+<a href="pdf/PDL-Informationsoversikt-v01.pdf"> Diagram för informationsöversikt</a>
 
 ##Informations- och verksamhetslogik
 Diagrammet beskriver standardflödet i verksamhetslogiken tillsammans med en beskrivning av hur information transformeras för varje steg.
